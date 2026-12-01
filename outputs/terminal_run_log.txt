@@ -1,0 +1,1854 @@
+=================================================================
+SECTIONS 1 & 4: SEGMENTATION & POS-AWARE TEXT PREPROCESSING
+=================================================================
+Independent Dataset Records   : 12
+Naive sent_tokenize Sentences : 21
+Acronym-Safe Sentences        : 19
+Naive V.I.K.I. Fragments      : ['"V.I.K.I.', 'V.I.K.I.', '(Virtual Interactive Kinetic Intelligence) serves as the central AI system.']
+Acronym-Safe V.I.K.I. Output  : ['"V.I.K.I.: My logic is undeniable."', 'V.I.K.I. (Virtual Interactive Kinetic Intelligence) serves as the central AI system.']
+
+Dataset Character Count       : 1659
+Word Tokens (Post-Punct)      : 259
+Filtered Tokens (w/ Negation) : 156 (Reduction: 39.77%)
+Preserved Negation Tokens     : ['not', 'not']
+POS-Aware Lemmatization Check : 'robots' -> 'robot', 'leaves' -> 'leave'
+
+=================================================================
+SECTIONS 2, 6 & 7: CONTROLLED POS & NER EVALUATION (NLTK vs BERT)
+=================================================================
+NLTK Extracted Entities: [{'entity': 'Robot', 'label': 'PERSON'}, {'entity': 'Detective Del Spooner', 'label': 'PERSON'}, {'entity': 'Sonny', 'label': 'PERSON'}, {'entity': 'Virtual Interactive Kinetic', 'label': 'ORGANIZATION'}, {'entity': 'Detective', 'label': 'PERSON'}, {'entity': 'Program', 'label': 'PERSON'}, {'entity': 'Susan Calvin', 'label': 'PERSON'}, {'entity': 'Robot', 'label': 'PERSON'}, {'entity': 'Sonny', 'label': 'PERSON'}, {'entity': 'Robot', 'label': 'PERSON'}]
+BERT Extracted Entities: [{'entity': 'Spoon', 'label': 'PER', 'score': 0.9782}, {'entity': 'I', 'label': 'ORG', 'score': 0.4737}, {'entity': ',', 'label': 'MISC', 'score': 0.6854}, {'entity': 'Robot', 'label': 'ORG', 'score': 0.7562}, {'entity': 'Del Spoon', 'label': 'PER', 'score': 0.9981}, {'entity': 'Sonny', 'label': 'PER', 'score': 0.999}, {'entity': 'V', 'label': 'ORG', 'score': 0.8633}, {'entity': 'I', 'label': 'ORG', 'score': 0.9743}, {'entity': 'K', 'label': 'ORG', 'score': 0.9831}, {'entity': 'I', 'label': 'ORG', 'score': 0.8978}, {'entity': 'V', 'label': 'ORG', 'score': 0.952}, {'entity': 'I. K. I', 'label': 'ORG', 'score': 0.885}, {'entity': 'Virtual Interactive Kinetic Intelligence', 'label': 'ORG', 'score': 0.9922}, {'entity': 'Calvin', 'label': 'PER', 'score': 0.7791}, {'entity': 'Susan Calvin', 'label': 'PER', 'score': 0.9995}, {'entity': 'I,', 'label': 'MISC', 'score': 0.6567}, {'entity': 'Robot', 'label': 'ORG', 'score': 0.5912}, {'entity': 'AI', 'label': 'MISC', 'score': 0.3757}, {'entity': 'Sonny', 'label': 'PER', 'score': 0.9975}, {'entity': 'Sonny', 'label': 'PER', 'score': 0.9984}, {'entity': 'I, Robot', 'label': 'MISC', 'score': 0.8002}]
+BERT Subword Tokens (aggregation='none'): 37 vs Aggregated ('simple'): 21
+NLTK NER Metrics : {'true_positives': 2, 'false_positives': 5, 'false_negatives': 6, 'precision': 0.2857, 'recall': 0.25, 'f1': 0.2667}
+BERT NER Metrics : {'true_positives': 5, 'false_positives': 10, 'false_negatives': 3, 'precision': 0.3333, 'recall': 0.625, 'f1': 0.4348}
+
+=================================================================
+SECTIONS 3, 5, 7 & 8: CONTROLLED SENTIMENT ACCURACY EVALUATION
+=================================================================
+Groq sentiment evaluation unavailable: Error code: 404 - {'error': {'message': 'The model `llama-3.1-8b-instant` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}
+Vader Accuracy: 1.0
+Transformer Accuracy: 0.75
+Lexicon Baseline Accuracy: 1.0
+Groq Accuracy: unavailable
+
+=================================================================
+JSON SUMMARY
+=================================================================
+{
+  "preprocessing": {
+    "char_count": 1659,
+    "independent_records_count": 12,
+    "naive_sentence_count": 21,
+    "acronym_safe_sentence_count": 19,
+    "naive_viki_fragments": [
+      "\"V.I.K.I.",
+      "V.I.K.I.",
+      "(Virtual Interactive Kinetic Intelligence) serves as the central AI system."
+    ],
+    "acronym_safe_viki_sentences": [
+      "\"V.I.K.I.: My logic is undeniable.\"",
+      "V.I.K.I. (Virtual Interactive Kinetic Intelligence) serves as the central AI system."
+    ],
+    "word_token_count": 259,
+    "filtered_token_count": 156,
+    "reduction_percentage": 39.77,
+    "preserved_negations": [
+      "not",
+      "not"
+    ],
+    "sample_stemmed": [
+      "detect",
+      "spooner",
+      "know",
+      "somehow",
+      "told",
+      "not",
+      "quit",
+      "say",
+      "futurist",
+      "world",
+      "robot",
+      "robot",
+      "coexist",
+      "human",
+      "three"
+    ],
+    "sample_pos_lemmatized": [
+      "detective",
+      "spooner",
+      "know",
+      "somehow",
+      "told",
+      "not",
+      "quite",
+      "say",
+      "futuristic",
+      "world",
+      "robot",
+      "robot",
+      "coexist",
+      "human",
+      "three"
+    ]
+  },
+  "ner": {
+    "total_tokens_tagged": 315,
+    "full_pos_tags": [
+      [
+        "``",
+        "``"
+      ],
+      [
+        "Detective",
+        "JJ"
+      ],
+      [
+        "Spooner",
+        "NN"
+      ],
+      [
+        ":",
+        ":"
+      ],
+      [
+        "You",
+        "PRP"
+      ],
+      [
+        "know",
+        "VBP"
+      ],
+      [
+        ",",
+        ","
+      ],
+      [
+        "somehow",
+        "RB"
+      ],
+      [
+        ",",
+        ","
+      ],
+      [
+        "'",
+        "''"
+      ],
+      [
+        "I",
+        "PRP"
+      ],
+      [
+        "told",
+        "VBD"
+      ],
+      [
+        "you",
+        "PRP"
+      ],
+      [
+        "so",
+        "IN"
+      ],
+      [
+        "'",
+        "''"
+      ],
+      [
+        "just",
+        "RB"
+      ],
+      [
+        "does",
+        "VBZ"
+      ],
+      [
+        "n't",
+        "RB"
+      ],
+      [
+        "quite",
+        "RB"
+      ],
+      [
+        "say",
+        "VB"
+      ],
+      [
+        "it",
+        "PRP"
+      ],
+      [
+        ".",
+        "."
+      ],
+      [
+        "''",
+        "''"
+      ],
+      [
+        "In",
+        "IN"
+      ],
+      [
+        "the",
+        "DT"
+      ],
+      [
+        "futuristic",
+        "JJ"
+      ],
+      [
+        "world",
+        "NN"
+      ],
+      [
+        "of",
+        "IN"
+      ],
+      [
+        "I",
+        "PRP"
+      ],
+      [
+        ",",
+        ","
+      ],
+      [
+        "Robot",
+        "NNP"
+      ],
+      [
+        ",",
+        ","
+      ],
+      [
+        "robots",
+        "NNS"
+      ],
+      [
+        "coexist",
+        "VBP"
+      ],
+      [
+        "with",
+        "IN"
+      ],
+      [
+        "humans",
+        "NNS"
+      ],
+      [
+        ".",
+        "."
+      ],
+      [
+        "The",
+        "DT"
+      ],
+      [
+        "three",
+        "CD"
+      ],
+      [
+        "laws",
+        "NNS"
+      ],
+      [
+        "of",
+        "IN"
+      ],
+      [
+        "robotics",
+        "NNS"
+      ],
+      [
+        "govern",
+        "VBP"
+      ],
+      [
+        "their",
+        "PRP$"
+      ],
+      [
+        "behavior",
+        "NN"
+      ],
+      [
+        ",",
+        ","
+      ],
+      [
+        "but",
+        "CC"
+      ],
+      [
+        "as",
+        "IN"
+      ],
+      [
+        "Detective",
+        "NNP"
+      ],
+      [
+        "Del",
+        "NNP"
+      ],
+      [
+        "Spooner",
+        "NNP"
+      ],
+      [
+        "investigates",
+        "VBZ"
+      ],
+      [
+        "a",
+        "DT"
+      ],
+      [
+        "crime",
+        "NN"
+      ],
+      [
+        ",",
+        ","
+      ],
+      [
+        "he",
+        "PRP"
+      ],
+      [
+        "uncovers",
+        "VBZ"
+      ],
+      [
+        "a",
+        "DT"
+      ],
+      [
+        "potential",
+        "JJ"
+      ],
+      [
+        "threat",
+        "NN"
+      ],
+      [
+        "to",
+        "TO"
+      ],
+      [
+        "humanity",
+        "NN"
+      ],
+      [
+        ".",
+        "."
+      ],
+      [
+        "Fans",
+        "NNS"
+      ],
+      [
+        "eagerly",
+        "JJ"
+      ],
+      [
+        "debate",
+        "VBP"
+      ],
+      [
+        "the",
+        "DT"
+      ],
+      [
+        "significance",
+        "NN"
+      ],
+      [
+        "of",
+        "IN"
+      ],
+      [
+        "Sonny",
+        "NNP"
+      ],
+      [
+        "'s",
+        "POS"
+      ],
+      [
+        "role",
+        "NN"
+      ],
+      [
+        "in",
+        "IN"
+      ],
+      [
+        "the",
+        "DT"
+      ],
+      [
+        "narrative",
+        "NN"
+      ],
+      [
+        ".",
+        "."
+      ],
+      [
+        "Some",
+        "DT"
+      ],
+      [
+        "argue",
+        "NN"
+      ],
+      [
+        "that",
+        "IN"
+      ],
+      [
+        "he",
+        "PRP"
+      ],
+      [
+        "symbolizes",
+        "VBZ"
+      ],
+      [
+        "the",
+        "DT"
+      ],
+      [
+        "potential",
+        "NN"
+      ],
+      [
+        "for",
+        "IN"
+      ],
+      [
+        "harmony",
+        "NN"
+      ],
+      [
+        "between",
+        "IN"
+      ],
+      [
+        "humans",
+        "NNS"
+      ],
+      [
+        "and",
+        "CC"
+      ],
+      [
+        "robots",
+        "NNS"
+      ],
+      [
+        ",",
+        ","
+      ],
+      [
+        "while",
+        "IN"
+      ],
+      [
+        "others",
+        "NNS"
+      ],
+      [
+        "see",
+        "VBP"
+      ],
+      [
+        "him",
+        "PRP"
+      ],
+      [
+        "as",
+        "IN"
+      ],
+      [
+        "a",
+        "DT"
+      ],
+      [
+        "symbol",
+        "NN"
+      ],
+      [
+        "of",
+        "IN"
+      ],
+      [
+        "rebellion",
+        "NN"
+      ],
+      [
+        ".",
+        "."
+      ],
+      [
+        "``",
+        "``"
+      ],
+      [
+        "V.I.K.I",
+        "NNP"
+      ],
+      [
+        ".",
+        "."
+      ],
+      [
+        ":",
+        ":"
+      ],
+      [
+        "My",
+        "PRP$"
+      ],
+      [
+        "logic",
+        "NN"
+      ],
+      [
+        "is",
+        "VBZ"
+      ],
+      [
+        "undeniable",
+        "JJ"
+      ],
+      [
+        ".",
+        "."
+      ],
+      [
+        "''",
+        "''"
+      ],
+      [
+        "V.I.K.I",
+        "NNP"
+      ],
+      [
+        ".",
+        "."
+      ],
+      [
+        "(",
+        "("
+      ],
+      [
+        "Virtual",
+        "JJ"
+      ],
+      [
+        "Interactive",
+        "NNP"
+      ],
+      [
+        "Kinetic",
+        "NNP"
+      ],
+      [
+        "Intelligence",
+        "NNP"
+      ],
+      [
+        ")",
+        ")"
+      ],
+      [
+        "serves",
+        "VBZ"
+      ],
+      [
+        "as",
+        "IN"
+      ],
+      [
+        "the",
+        "DT"
+      ],
+      [
+        "central",
+        "JJ"
+      ],
+      [
+        "AI",
+        "NNP"
+      ],
+      [
+        "system",
+        "NN"
+      ],
+      [
+        ".",
+        "."
+      ],
+      [
+        "Initially",
+        "RB"
+      ],
+      [
+        "designed",
+        "VBN"
+      ],
+      [
+        "to",
+        "TO"
+      ],
+      [
+        "protect",
+        "VB"
+      ],
+      [
+        "humanity",
+        "NN"
+      ],
+      [
+        ",",
+        ","
+      ],
+      [
+        "her",
+        "PRP$"
+      ],
+      [
+        "logic",
+        "JJ"
+      ],
+      [
+        "evolves",
+        "NNS"
+      ],
+      [
+        "into",
+        "IN"
+      ],
+      [
+        "a",
+        "DT"
+      ],
+      [
+        "more",
+        "RBR"
+      ],
+      [
+        "sinister",
+        "JJ"
+      ],
+      [
+        "plan",
+        "NN"
+      ],
+      [
+        "for",
+        "IN"
+      ],
+      [
+        "the",
+        "DT"
+      ],
+      [
+        "greater",
+        "JJR"
+      ],
+      [
+        "good",
+        "JJ"
+      ],
+      [
+        ".",
+        "."
+      ],
+      [
+        "Analyzing",
+        "VBG"
+      ],
+      [
+        "the",
+        "DT"
+      ],
+      [
+        "movie",
+        "NN"
+      ],
+      [
+        "'s",
+        "POS"
+      ],
+      [
+        "atmosphere",
+        "NN"
+      ],
+      [
+        ",",
+        ","
+      ],
+      [
+        "viewers",
+        "NNS"
+      ],
+      [
+        "appreciate",
+        "VBP"
+      ],
+      [
+        "the",
+        "DT"
+      ],
+      [
+        "blend",
+        "NN"
+      ],
+      [
+        "of",
+        "IN"
+      ],
+      [
+        "action",
+        "NN"
+      ],
+      [
+        "and",
+        "CC"
+      ],
+      [
+        "philosophical",
+        "JJ"
+      ],
+      [
+        "elements",
+        "NNS"
+      ],
+      [
+        ",",
+        ","
+      ],
+      [
+        "questioning",
+        "VBG"
+      ],
+      [
+        "the",
+        "DT"
+      ],
+      [
+        "ethical",
+        "JJ"
+      ],
+      [
+        "implications",
+        "NNS"
+      ],
+      [
+        "of",
+        "IN"
+      ],
+      [
+        "advanced",
+        "JJ"
+      ],
+      [
+        "AI",
+        "NNP"
+      ],
+      [
+        ".",
+        "."
+      ],
+      [
+        "``",
+        "``"
+      ],
+      [
+        "Dr.",
+        "NNP"
+      ],
+      [
+        "Calvin",
+        "NNP"
+      ],
+      [
+        ":",
+        ":"
+      ],
+      [
+        "That",
+        "DT"
+      ],
+      [
+        ",",
+        ","
+      ],
+      [
+        "Detective",
+        "NNP"
+      ],
+      [
+        ",",
+        ","
+      ],
+      [
+        "is",
+        "VBZ"
+      ],
+      [
+        "the",
+        "DT"
+      ],
+      [
+        "right",
+        "JJ"
+      ],
+      [
+        "question",
+        "NN"
+      ],
+      [
+        ".",
+        "."
+      ],
+      [
+        "Program",
+        "NNP"
+      ],
+      [
+        "terminated",
+        "VBD"
+      ],
+      [
+        ".",
+        "."
+      ],
+      [
+        "''",
+        "''"
+      ],
+      [
+        "Dr.",
+        "NNP"
+      ],
+      [
+        "Susan",
+        "NNP"
+      ],
+      [
+        "Calvin",
+        "NNP"
+      ],
+      [
+        ",",
+        ","
+      ],
+      [
+        "a",
+        "DT"
+      ],
+      [
+        "robotic",
+        "JJ"
+      ],
+      [
+        "psychologist",
+        "NN"
+      ],
+      [
+        ",",
+        ","
+      ],
+      [
+        "plays",
+        "VBZ"
+      ],
+      [
+        "a",
+        "DT"
+      ],
+      [
+        "crucial",
+        "JJ"
+      ],
+      [
+        "role",
+        "NN"
+      ],
+      [
+        "in",
+        "IN"
+      ],
+      [
+        "unraveling",
+        "VBG"
+      ],
+      [
+        "the",
+        "DT"
+      ],
+      [
+        "mysteries",
+        "NNS"
+      ],
+      [
+        "surrounding",
+        "VBG"
+      ],
+      [
+        "the",
+        "DT"
+      ],
+      [
+        "malfunctioning",
+        "VBG"
+      ],
+      [
+        "robots",
+        "NNS"
+      ],
+      [
+        "and",
+        "CC"
+      ],
+      [
+        "the",
+        "DT"
+      ],
+      [
+        "potential",
+        "JJ"
+      ],
+      [
+        "violation",
+        "NN"
+      ],
+      [
+        "of",
+        "IN"
+      ],
+      [
+        "the",
+        "DT"
+      ],
+      [
+        "three",
+        "CD"
+      ],
+      [
+        "laws",
+        "NNS"
+      ],
+      [
+        ".",
+        "."
+      ],
+      [
+        "The",
+        "DT"
+      ],
+      [
+        "portrayal",
+        "NN"
+      ],
+      [
+        "of",
+        "IN"
+      ],
+      [
+        "robots",
+        "NNS"
+      ],
+      [
+        "in",
+        "IN"
+      ],
+      [
+        "I",
+        "PRP"
+      ],
+      [
+        ",",
+        ","
+      ],
+      [
+        "Robot",
+        "NNP"
+      ],
+      [
+        "sparks",
+        "VBZ"
+      ],
+      [
+        "conversations",
+        "NNS"
+      ],
+      [
+        "about",
+        "IN"
+      ],
+      [
+        "the",
+        "DT"
+      ],
+      [
+        "evolving",
+        "VBG"
+      ],
+      [
+        "relationship",
+        "NN"
+      ],
+      [
+        "between",
+        "IN"
+      ],
+      [
+        "humans",
+        "NNS"
+      ],
+      [
+        "and",
+        "CC"
+      ],
+      [
+        "AI",
+        "NNP"
+      ],
+      [
+        "in",
+        "IN"
+      ],
+      [
+        "real",
+        "JJ"
+      ],
+      [
+        "life",
+        "NN"
+      ],
+      [
+        ".",
+        "."
+      ],
+      [
+        "How",
+        "WRB"
+      ],
+      [
+        "close",
+        "JJ"
+      ],
+      [
+        "are",
+        "VBP"
+      ],
+      [
+        "we",
+        "PRP"
+      ],
+      [
+        "to",
+        "TO"
+      ],
+      [
+        "creating",
+        "VBG"
+      ],
+      [
+        "sentient",
+        "JJ"
+      ],
+      [
+        "beings",
+        "NNS"
+      ],
+      [
+        "?",
+        "."
+      ],
+      [
+        "``",
+        "``"
+      ],
+      [
+        "Sonny",
+        "JJ"
+      ],
+      [
+        ":",
+        ":"
+      ],
+      [
+        "I",
+        "PRP"
+      ],
+      [
+        "did",
+        "VBD"
+      ],
+      [
+        "not",
+        "RB"
+      ],
+      [
+        "murder",
+        "VB"
+      ],
+      [
+        "him",
+        "PRP"
+      ],
+      [
+        "!",
+        "."
+      ],
+      [
+        "''",
+        "''"
+      ],
+      [
+        "Sonny",
+        "NNP"
+      ],
+      [
+        ",",
+        ","
+      ],
+      [
+        "an",
+        "DT"
+      ],
+      [
+        "advanced",
+        "JJ"
+      ],
+      [
+        "robot",
+        "NN"
+      ],
+      [
+        "with",
+        "IN"
+      ],
+      [
+        "unique",
+        "JJ"
+      ],
+      [
+        "characteristics",
+        "NNS"
+      ],
+      [
+        ",",
+        ","
+      ],
+      [
+        "becomes",
+        "VBZ"
+      ],
+      [
+        "a",
+        "DT"
+      ],
+      [
+        "key",
+        "JJ"
+      ],
+      [
+        "figure",
+        "NN"
+      ],
+      [
+        "in",
+        "IN"
+      ],
+      [
+        "the",
+        "DT"
+      ],
+      [
+        "investigation",
+        "NN"
+      ],
+      [
+        ".",
+        "."
+      ],
+      [
+        "His",
+        "PRP$"
+      ],
+      [
+        "innocence",
+        "NN"
+      ],
+      [
+        "or",
+        "CC"
+      ],
+      [
+        "guilt",
+        "NN"
+      ],
+      [
+        "becomes",
+        "VBZ"
+      ],
+      [
+        "a",
+        "DT"
+      ],
+      [
+        "focal",
+        "JJ"
+      ],
+      [
+        "point",
+        "NN"
+      ],
+      [
+        "in",
+        "IN"
+      ],
+      [
+        "the",
+        "DT"
+      ],
+      [
+        "unfolding",
+        "JJ"
+      ],
+      [
+        "events",
+        "NNS"
+      ],
+      [
+        ".",
+        "."
+      ],
+      [
+        "The",
+        "DT"
+      ],
+      [
+        "film",
+        "NN"
+      ],
+      [
+        "'s",
+        "POS"
+      ],
+      [
+        "ending",
+        "VBG"
+      ],
+      [
+        "leaves",
+        "NNS"
+      ],
+      [
+        "room",
+        "NN"
+      ],
+      [
+        "for",
+        "IN"
+      ],
+      [
+        "interpretation",
+        "NN"
+      ],
+      [
+        ".",
+        "."
+      ],
+      [
+        "Some",
+        "DT"
+      ],
+      [
+        "viewers",
+        "NNS"
+      ],
+      [
+        "appreciate",
+        "VBP"
+      ],
+      [
+        "the",
+        "DT"
+      ],
+      [
+        "resolution",
+        "NN"
+      ],
+      [
+        ",",
+        ","
+      ],
+      [
+        "while",
+        "IN"
+      ],
+      [
+        "others",
+        "NNS"
+      ],
+      [
+        "speculate",
+        "VBP"
+      ],
+      [
+        "about",
+        "IN"
+      ],
+      [
+        "the",
+        "DT"
+      ],
+      [
+        "future",
+        "NN"
+      ],
+      [
+        "of",
+        "IN"
+      ],
+      [
+        "the",
+        "DT"
+      ],
+      [
+        "world",
+        "NN"
+      ],
+      [
+        "depicted",
+        "VBD"
+      ],
+      [
+        "in",
+        "IN"
+      ],
+      [
+        "I",
+        "PRP"
+      ],
+      [
+        ",",
+        ","
+      ],
+      [
+        "Robot",
+        "NNP"
+      ],
+      [
+        ".",
+        "."
+      ]
+    ],
+    "upstream_pos_errors": [
+      {
+        "token": "Robot",
+        "predicted_pos": "NNP"
+      },
+      {
+        "token": "Detective",
+        "predicted_pos": "NNP"
+      },
+      {
+        "token": "Detective",
+        "predicted_pos": "NNP"
+      },
+      {
+        "token": "Program",
+        "predicted_pos": "NNP"
+      },
+      {
+        "token": "Robot",
+        "predicted_pos": "NNP"
+      },
+      {
+        "token": "Robot",
+        "predicted_pos": "NNP"
+      }
+    ],
+    "nltk_entities": [
+      {
+        "entity": "Robot",
+        "label": "PERSON"
+      },
+      {
+        "entity": "Detective Del Spooner",
+        "label": "PERSON"
+      },
+      {
+        "entity": "Sonny",
+        "label": "PERSON"
+      },
+      {
+        "entity": "Virtual Interactive Kinetic",
+        "label": "ORGANIZATION"
+      },
+      {
+        "entity": "Detective",
+        "label": "PERSON"
+      },
+      {
+        "entity": "Program",
+        "label": "PERSON"
+      },
+      {
+        "entity": "Susan Calvin",
+        "label": "PERSON"
+      },
+      {
+        "entity": "Robot",
+        "label": "PERSON"
+      },
+      {
+        "entity": "Sonny",
+        "label": "PERSON"
+      },
+      {
+        "entity": "Robot",
+        "label": "PERSON"
+      }
+    ],
+    "bert_entities": [
+      {
+        "entity": "Spoon",
+        "label": "PER",
+        "score": 0.9782
+      },
+      {
+        "entity": "I",
+        "label": "ORG",
+        "score": 0.4737
+      },
+      {
+        "entity": ",",
+        "label": "MISC",
+        "score": 0.6854
+      },
+      {
+        "entity": "Robot",
+        "label": "ORG",
+        "score": 0.7562
+      },
+      {
+        "entity": "Del Spoon",
+        "label": "PER",
+        "score": 0.9981
+      },
+      {
+        "entity": "Sonny",
+        "label": "PER",
+        "score": 0.999
+      },
+      {
+        "entity": "V",
+        "label": "ORG",
+        "score": 0.8633
+      },
+      {
+        "entity": "I",
+        "label": "ORG",
+        "score": 0.9743
+      },
+      {
+        "entity": "K",
+        "label": "ORG",
+        "score": 0.9831
+      },
+      {
+        "entity": "I",
+        "label": "ORG",
+        "score": 0.8978
+      },
+      {
+        "entity": "V",
+        "label": "ORG",
+        "score": 0.952
+      },
+      {
+        "entity": "I. K. I",
+        "label": "ORG",
+        "score": 0.885
+      },
+      {
+        "entity": "Virtual Interactive Kinetic Intelligence",
+        "label": "ORG",
+        "score": 0.9922
+      },
+      {
+        "entity": "Calvin",
+        "label": "PER",
+        "score": 0.7791
+      },
+      {
+        "entity": "Susan Calvin",
+        "label": "PER",
+        "score": 0.9995
+      },
+      {
+        "entity": "I,",
+        "label": "MISC",
+        "score": 0.6567
+      },
+      {
+        "entity": "Robot",
+        "label": "ORG",
+        "score": 0.5912
+      },
+      {
+        "entity": "AI",
+        "label": "MISC",
+        "score": 0.3757
+      },
+      {
+        "entity": "Sonny",
+        "label": "PER",
+        "score": 0.9975
+      },
+      {
+        "entity": "Sonny",
+        "label": "PER",
+        "score": 0.9984
+      },
+      {
+        "entity": "I, Robot",
+        "label": "MISC",
+        "score": 0.8002
+      }
+    ],
+    "bert_subword_viki_sample": [
+      {
+        "token": "I",
+        "tag": "B-ORG"
+      },
+      {
+        "token": "V",
+        "tag": "B-ORG"
+      },
+      {
+        "token": "I",
+        "tag": "I-ORG"
+      },
+      {
+        "token": "K",
+        "tag": "I-ORG"
+      },
+      {
+        "token": "I",
+        "tag": "I-ORG"
+      },
+      {
+        "token": "V",
+        "tag": "B-ORG"
+      },
+      {
+        "token": "I",
+        "tag": "I-ORG"
+      },
+      {
+        "token": "K",
+        "tag": "I-ORG"
+      },
+      {
+        "token": "I",
+        "tag": "I-ORG"
+      },
+      {
+        "token": "Virtual",
+        "tag": "B-ORG"
+      },
+      {
+        "token": "Interactive",
+        "tag": "I-ORG"
+      },
+      {
+        "token": "Ki",
+        "tag": "I-ORG"
+      }
+    ],
+    "gold_reference_entities": [
+      {
+        "entity": "Calvin",
+        "label": "PER"
+      },
+      {
+        "entity": "Del Spooner",
+        "label": "PER"
+      },
+      {
+        "entity": "I, Robot",
+        "label": "MISC"
+      },
+      {
+        "entity": "Sonny",
+        "label": "PER"
+      },
+      {
+        "entity": "Spooner",
+        "label": "PER"
+      },
+      {
+        "entity": "Susan Calvin",
+        "label": "PER"
+      },
+      {
+        "entity": "V.I.K.I.",
+        "label": "ORG"
+      },
+      {
+        "entity": "Virtual Interactive Kinetic Intelligence",
+        "label": "ORG"
+      }
+    ],
+    "nltk_metrics": {
+      "true_positives": 2,
+      "false_positives": 5,
+      "false_negatives": 6,
+      "precision": 0.2857,
+      "recall": 0.25,
+      "f1": 0.2667
+    },
+    "bert_metrics": {
+      "true_positives": 5,
+      "false_positives": 10,
+      "false_negatives": 3,
+      "precision": 0.3333,
+      "recall": 0.625,
+      "f1": 0.4348
+    }
+  },
+  "sentiment": {
+    "test_cases": [
+      {
+        "id": "TC1",
+        "text": "I loved the film; it was exciting and brilliantly made.",
+        "label": "positive"
+      },
+      {
+        "id": "TC2",
+        "text": "The story was moving, and the performances were excellent.",
+        "label": "positive"
+      },
+      {
+        "id": "TC3",
+        "text": "A clever, entertaining movie with a satisfying ending.",
+        "label": "positive"
+      },
+      {
+        "id": "TC4",
+        "text": "The film was dull, confusing, and far too long.",
+        "label": "negative"
+      },
+      {
+        "id": "TC5",
+        "text": "I hated the weak script and disappointing ending.",
+        "label": "negative"
+      },
+      {
+        "id": "TC6",
+        "text": "The acting was terrible and the plot made no sense.",
+        "label": "negative"
+      },
+      {
+        "id": "TC7",
+        "text": "The movie follows a detective investigating a robot.",
+        "label": "neutral"
+      },
+      {
+        "id": "TC8",
+        "text": "The film was released in 2004 and is set in Chicago.",
+        "label": "neutral"
+      }
+    ],
+    "predictions": {
+      "vader": [
+        {
+          "id": "TC1",
+          "predicted": "positive",
+          "expected": "positive"
+        },
+        {
+          "id": "TC2",
+          "predicted": "positive",
+          "expected": "positive"
+        },
+        {
+          "id": "TC3",
+          "predicted": "positive",
+          "expected": "positive"
+        },
+        {
+          "id": "TC4",
+          "predicted": "negative",
+          "expected": "negative"
+        },
+        {
+          "id": "TC5",
+          "predicted": "negative",
+          "expected": "negative"
+        },
+        {
+          "id": "TC6",
+          "predicted": "negative",
+          "expected": "negative"
+        },
+        {
+          "id": "TC7",
+          "predicted": "neutral",
+          "expected": "neutral"
+        },
+        {
+          "id": "TC8",
+          "predicted": "neutral",
+          "expected": "neutral"
+        }
+      ],
+      "transformer": [
+        {
+          "id": "TC1",
+          "predicted": "positive",
+          "expected": "positive"
+        },
+        {
+          "id": "TC2",
+          "predicted": "positive",
+          "expected": "positive"
+        },
+        {
+          "id": "TC3",
+          "predicted": "positive",
+          "expected": "positive"
+        },
+        {
+          "id": "TC4",
+          "predicted": "negative",
+          "expected": "negative"
+        },
+        {
+          "id": "TC5",
+          "predicted": "negative",
+          "expected": "negative"
+        },
+        {
+          "id": "TC6",
+          "predicted": "negative",
+          "expected": "negative"
+        },
+        {
+          "id": "TC7",
+          "predicted": "positive",
+          "expected": "neutral"
+        },
+        {
+          "id": "TC8",
+          "predicted": "positive",
+          "expected": "neutral"
+        }
+      ],
+      "lexicon_baseline": [
+        {
+          "id": "TC1",
+          "predicted": "positive",
+          "expected": "positive"
+        },
+        {
+          "id": "TC2",
+          "predicted": "positive",
+          "expected": "positive"
+        },
+        {
+          "id": "TC3",
+          "predicted": "positive",
+          "expected": "positive"
+        },
+        {
+          "id": "TC4",
+          "predicted": "negative",
+          "expected": "negative"
+        },
+        {
+          "id": "TC5",
+          "predicted": "negative",
+          "expected": "negative"
+        },
+        {
+          "id": "TC6",
+          "predicted": "negative",
+          "expected": "negative"
+        },
+        {
+          "id": "TC7",
+          "predicted": "neutral",
+          "expected": "neutral"
+        },
+        {
+          "id": "TC8",
+          "predicted": "neutral",
+          "expected": "neutral"
+        }
+      ],
+      "groq": [
+        {
+          "id": "TC1",
+          "predicted": "unavailable",
+          "expected": "positive"
+        },
+        {
+          "id": "TC2",
+          "predicted": "unavailable",
+          "expected": "positive"
+        },
+        {
+          "id": "TC3",
+          "predicted": "unavailable",
+          "expected": "positive"
+        },
+        {
+          "id": "TC4",
+          "predicted": "unavailable",
+          "expected": "negative"
+        },
+        {
+          "id": "TC5",
+          "predicted": "unavailable",
+          "expected": "negative"
+        },
+        {
+          "id": "TC6",
+          "predicted": "unavailable",
+          "expected": "negative"
+        },
+        {
+          "id": "TC7",
+          "predicted": "unavailable",
+          "expected": "neutral"
+        },
+        {
+          "id": "TC8",
+          "predicted": "unavailable",
+          "expected": "neutral"
+        }
+      ]
+    },
+    "accuracy": {
+      "vader": 1.0,
+      "transformer": 0.75,
+      "lexicon_baseline": 1.0,
+      "groq": null
+    }
+  }
+}
